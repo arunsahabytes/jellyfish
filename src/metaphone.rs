@@ -78,8 +78,10 @@ pub fn metaphone(s: &str) -> String {
                 if is_iey(next) {
                     ret.push('J');
                 // '*' (end of string) is not a vowel, so a trailing GH also silences the G
-                } else if (next == 'H' && !isvowel(nextnext)) || (next == 'N' && nextnext == '*') {
+                } else if next == 'H' && !isvowel(nextnext) {
                     i += 1;
+                } else if next == 'N' && nextnext == '*' {
+                    // G is silent in a word-final GN, but the N is still coded (SIGN -> SN)
                 } else {
                     ret.push('K');
                 }

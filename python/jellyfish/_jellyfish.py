@@ -457,8 +457,9 @@ def metaphone(s):
                 result.append("j")
             elif next == "h" and nextnext and nextnext not in "aeiou":
                 i += 1
-            elif next == "n" and not nextnext:
-                i += 1
+            elif next == "n" and nextnext == "*****":
+                # g is silent in a word-final gn, but the n is still coded (sign -> SN)
+                pass
             else:
                 result.append("k")
         elif c == "h":
